@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Products - Amigos.com</title>
+   <style>
+    /* General Styles */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Arial', sans-serif;
+        line-height: 1.6;
+        background-color: #D3D3D3;
+        color: #333;
+        
+    }
+
+    a {
+        text-decoration: none;
+        color: inherit;
+    }
+
+     /* Header Styles */
+    header {
+        background: rgb(161, 120, 232);
+        color: white;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    header .logo {
+        font-size: 2.5rem; /* Responsive font size */
+        font-weight: bold;
+        color: white;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+    nav ul {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap; /* Allow wrapping */
+        justify-content: center; /* Center items */
+        margin-top: 10px;
+    }
+
+    nav ul li {
+        margin: 0 10px; /* Adjusted margin for smaller screens */
+    }
+
+    nav ul li a {
+        color: white;
+        font-size: 1.3rem; /* Responsive font size */
+        transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+        color: #FFD700;
+    }
+
+ /* Products Section */
+        .products {
+            padding: 10px 20px;
+            text-align: center;
+        }
+
+        .products h2 {
+            margin-bottom: 30px;
+            font-size: 2.0rem; /* Responsive font size */
+        }
+
+        .product-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .product {
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            flex: 1 1 calc(25% - 40px); /* Responsive width */
+            max-width: 400px; /* Max width for product cards */
+        }
+
+        .product img {
+            width: 100%; /* Responsive image */
+            height: 65%; /* Maintain aspect ratio */
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .pp, .ppp {
+            background: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 1rem; /* Responsive font size */
+        }
+
+        .pp:hover, .ppp:hover {
+            background: #45a049;
+        }
+
+    .back-btn {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 10px 20px;
+        background: #4CAF50;
+        color: #fff;
+        text-decoration: none;
+        border-radius: 5px;
+        font-size: 15px;
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+        transition: background 0.3s ease;
+    }
+
+    .back-btn:hover {
+        background: #45a049;
+    }
+
+/* Large Screens (Above 1440px) */
+@media (min-width: 1440px) {
+    header .logo {
+        font-size: 40px; /* Larger logo for big screens */
+    }
+
+    nav ul li a {
+        font-size: 21px; /* Larger font size for nav links */
+    }
+
+    .products h2 {
+        font-size: 60px; /* Larger heading for visibility */
+    }
+
+    .product {
+        flex: 0 1 calc(25% - 40px); /* Four items per row */
+    }
+}
+
+/* Standard Desktops and Laptops (1200px to 1440px) */
+@media (max-width: 1440px) and (min-width: 1200px) {
+    header .logo {
+        font-size: 70px; /* Slightly smaller logo */
+    }
+
+    nav ul li a {
+        font-size: 32px; /* Adjusted font size for nav links */
+    }
+
+    .products h2 {
+        font-size: 55px; /* Reduced heading size */
+    }
+
+    .product {
+        flex: 0 1 calc(33.33% - 40px); /* Three items per row */
+    }
+}
+
+/* Tablets and Small Laptops (992px to 1200px) */
+@media (max-width: 1200px) and (min-width: 992px) {
+    header .logo {
+        font-size: 60px; /* Smaller logo size */
+    }
+
+    nav ul li a {
+        font-size: 28px; /* Adjust nav link size */
+    }
+
+    .products h2 {
+        font-size: 50px; /* Adjusted heading size */
+    }
+
+    .product {
+        flex: 0 1 calc(50% - 40px); /* Two items per row */
+    }
+}
+
+/* Tablets and Large Phones (768px to 992px) */
+@media (max-width: 992px) and (min-width: 768px) {
+    nav ul {
+        flex-direction: row; /* Keep nav items in a horizontal row */
+        justify-content: center; /* Center the navigation items */
+        gap: 15px; /* Space between the items */
+    }
+
+    nav ul li {
+        margin: 0; /* Remove margin between items */
+    }
+
+    header .logo {
+        font-size: 50px; /* Further reduced logo size */
+    }
+
+    nav ul li a {
+        font-size: 25px; /* Adjust nav link size */
+    }
+
+    .products h2 {
+        font-size: 40px; /* Smaller heading */
+    }
+
+    .products {
+        padding: 30px 10px; /* Adjust padding */
+    }
+
+    .product {
+        flex: 0 1 100%; /* Single-column layout */
+    }
+}
+
+/* Large Phones (480px to 768px) */
+@media (max-width: 768px) and (min-width: 480px) {
+    nav ul {
+        flex-direction: row; /* Keep nav items in a horizontal row */
+        justify-content: center; /* Center the navigation items */
+        gap: 12px; /* Reduce space between items */
+    }
+
+    nav ul li {
+        margin: 0; /* Remove margin between items */
+    }
+
+    header .logo {
+        font-size: 40px; /* Smaller logo size */
+    }
+
+    nav ul li a {
+        font-size: 20px; /* Adjust font size */
+    }
+
+    .products h2 {
+        font-size: 35px; /* Smaller heading size */
+    }
+
+    .product {
+        flex: 0 1 100%; /* Single-column layout */
+    }
+
+    .back-btn {
+        font-size: 20px; /* Adjust button font size */
+        padding: 8px 16px; /* Smaller padding */
+    }
+}
+
+/* Small Phones (Below 480px) */
+@media (max-width: 480px) {
+    nav ul {
+        flex-direction: row; /* Keep nav items in a horizontal row */
+        justify-content: center; /* Center the navigation items */
+        gap: 4px; /* Further reduce space between items */
+    }
+
+    nav ul li {
+        margin: 0 4px; /* Remove margin between items */
+    }
+
+    header .logo {
+        font-size: 2rem; /* Compact logo size */
+    }
+
+    nav ul li a {
+        font-size: 16px; /* Smaller font for nav links */
+    }
+
+    .products h2 {
+        font-size: 28px; /* Compact heading */
+    }
+
+    .product {
+        flex: 0 1 100%; /* Single-column layout */
+        padding: 10px; /* Reduced padding */
+    }
+
+    .back-btn {
+        font-size: 16px; /* Smaller button font size */
+        padding: 6px 12px; /* Compact padding */
+    }
+}
+        /* Contact and Address Section */
+        .contact-address {
+            background: #333;
+            color: white;
+            padding:  40px 20px;
+            display: flex;
+            flex-wrap: wrap; /* Allow wrapping for smaller screens */
+            justify-content: space-between;
+            text-align: left;
+            font-size: 1rem; /* Responsive font size */
+        }
+
+        .contact-column, .address-column {
+            width: 48%; /* Each column takes up 48% of the space */
+            margin-bottom: 20px; /* Space between columns */
+        }
+
+        .contact-column h3, .address-column h3 {
+            font-size: 1.5rem; /* Responsive font size */
+            margin-bottom: 10px;
+        }
+
+        /* Footer Section */
+        footer {
+            background: white;
+            color: black;
+            text-align: center;
+            padding: 20px;
+            font-size: 1.5rem; /* Responsive font size */
+        }
+
+
+
+</style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <header>
+        <div class="logo">Amigos Pvt. Ltd.</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="features.html">Features</a></li>
+                <li><a href="services.html">Services</a></li>
+                
+                <li><a href="video gallery.html">Video Gallery</a></li>
+            </ul>
+        </nav>
+        
+    </header>
+
+    <section id="products" class="products">
+    <h2>Our Buggies</h2>
+    <div class="product-list">
+        <div class="product">
+            <img src="https://cdn.glitch.global/2a1e26d9-ab9f-4d0d-922f-a475d812e321/thumbnails%2F1734951385109_9q29pn_2_0.jpg?1734951593348" alt="Buggy 1">
+            <h3>Amigos Thunder 400</h3>
+  
+            <a href="buy.html" rel="#" class="pp">Details</a>
+        </div>
+        <div class="product">
+            <img src="https://cdn.glitch.global/e1200516-43d3-4e38-bee3-cfa85c7f5575/644fbb69-1a0e-4de2-b173-7463b079ae3e.Picsart_24-12-05_13-56-58-021.png?v=1733387301430" alt="Buggy 2">
+            <h3>Amigos Titan 400</h3>
+          
+            <a href="buy1.html" rel="#" class="pp">Details</a>
+        </div>
+        <div class="product">
+            <img src="https://cdn.glitch.global/e1200516-43d3-4e38-bee3-cfa85c7f5575/thumbnails%2F50c5f6cc-16cd-4322-aa90-b8104cf286ae.Picsart_24-12-05_15-13-07-955.png?1733391876677" alt="Buggy 3">
+            <h3>Amigos Thunder 600</h3>
+            <a href="buy2.html" rel="#" class="pp">Details</a>
+        </div>
+        <div class="product">
+            <img src="https://cdn.glitch.global/e1200516-43d3-4e38-bee3-cfa85c7f5575/7694baa1-0d98-45a0-b615-ba219723073b.Picsart_24-12-05_15-36-13-447.png?v=1733393266065" alt="Buggy 4">
+            <h3>Amigos Titan 600</h3>
+            <a href="buy3.html" rel="#" class="pp">Details</a>
+        </div>
+    </div>
+      <div>
+        <a href="index.html" class="back-btn">Back to Home</a>
+    </div>
+</section>
+
+<section class="contact-address">
+        <div class="contact-column">
+            <h3>Contact Us</h3>
+            <p>Email:Amigos.pvt.ltd.2025@gmail.com</p>
+            <p>Phone: 9100274829</p>
+            <p>Hours: Mon-Fri 9:00 AM - 6 :00 PM</p>
+        </div>
+        <div class="address-column">
+            <h3>Our Address</h3>
+            <p>Amigos Pvt. Ltd.</p>
+            <p>Gandhi Nagar.</p>
+            <p>Gujarat, India, 382010</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        &copy; 2024 Amigos Pvt. Ltd.
+    </footer>
+    
+    
+</body>
+</html>
